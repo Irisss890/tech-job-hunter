@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { JobListing } from '../types/job';
 import { calculateChance } from '../utils/chanceCalculator';
-import { ExternalLink, Mail, ArrowUpDown, Sparkles, Cpu, BarChart3, GraduationCap, ChevronLeft, ChevronRight, Flame, Building2, Zap } from 'lucide-react';
+import { ExternalLink, Mail, ArrowUpDown, Sparkles, Cpu, BarChart3, GraduationCap, ChevronLeft, ChevronRight, Flame, Building2, Zap, Database, Bot, Wand2 } from 'lucide-react';
 
 interface SpreadsheetGridProps {
   listings: JobListing[];
@@ -23,6 +23,10 @@ export const SpreadsheetGrid: React.FC<SpreadsheetGridProps> = ({
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(25);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [listings.length]);
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -116,12 +120,20 @@ export const SpreadsheetGrid: React.FC<SpreadsheetGridProps> = ({
 
   const getSpecializationBadge = (spec: string) => {
     switch (spec) {
+      case 'Prompt Engineer':
+        return <span className="badge-agentic" style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Wand2 size={11} /> Prompt Engineer</span>;
       case 'Agentic AI':
         return <span className="badge-agentic" style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Sparkles size={11} /> Agentic AI</span>;
+      case 'AI Engineer':
+        return <span className="badge-agentic" style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Bot size={11} /> AI Engineer</span>;
+      case 'ML Engineer':
       case 'Machine Learning':
-        return <span className="badge-ml" style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Cpu size={11} /> Machine Learning</span>;
+        return <span className="badge-ml" style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Cpu size={11} /> {spec}</span>;
+      case 'Data Analyst':
       case 'Data Analytics':
-        return <span className="badge-da" style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><BarChart3 size={11} /> Data Analytics</span>;
+        return <span className="badge-da" style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><BarChart3 size={11} /> {spec}</span>;
+      case 'Data Engineer':
+        return <span className="badge-da" style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Database size={11} /> Data Engineer</span>;
       default:
         return <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.75rem', background: 'rgba(255, 255, 255, 0.06)', color: 'var(--text-muted)' }}>{spec}</span>;
     }

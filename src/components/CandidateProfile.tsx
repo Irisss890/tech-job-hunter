@@ -8,9 +8,11 @@ interface CandidateProfileProps {
 
 const AVAILABLE_SKILLS = [
   'Python',
+  'Prompt Engineering',
   'PyTorch / AI Agents',
-  'SQL & Analytics',
   'Agentic AI',
+  'SQL & Analytics',
+  'Data Engineering / ETL',
   'React / Frontend',
   'Cloud'
 ];

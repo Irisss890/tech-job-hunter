@@ -12,10 +12,28 @@ export const DirectApplyModal: React.FC<DirectApplyModalProps> = ({ listing, onC
 
   if (!listing) return null;
 
-  // Construct official career links & search fallback URLs
+  // Construct official career link & dynamic location-aware job board searches
   const officialUrl = listing.directApplyLink || `https://${listing.domain}/careers`;
-  const googleJobsUrl = `https://www.google.com/search?q=${encodeURIComponent(`${listing.company} ${listing.roleTitle} careers apply ${listing.location}`)}`;
-  const linkedinJobsUrl = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(`${listing.company} ${listing.roleTitle}`)}`;
+  const cleanLoc = listing.location.replace(/[^\w\s,/-]/g, '').trim();
+  const cityToken = cleanLoc.split(/[,(]/)[0].trim();
+
+  const googleJobsUrl = `https://www.google.com/search?q=${encodeURIComponent(`${listing.company} ${listing.roleTitle} careers apply ${cleanLoc}`)}`;
+  const linkedinJobsUrl = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(`${listing.roleTitle} ${listing.company}`)}&location=${encodeURIComponent(cleanLoc)}`;
+
+  const indeedHost = listing.isIndiaRole ? 'https://in.indeed.com' : listing.isGermanyRole ? 'https://de.indeed.com' : 'https://www.indeed.com';
+  const indeedJobsUrl = `${indeedHost}/jobs?q=${encodeURIComponent(`${listing.company} ${listing.roleTitle}`)}&l=${encodeURIComponent(cityToken)}`;
+
+  const roleSlug = listing.roleTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const regionalBoardUrl = listing.isIndiaRole
+    ? `https://www.naukri.com/${roleSlug}-jobs?k=${encodeURIComponent(listing.roleTitle)}&l=${encodeURIComponent(cityToken)}&experience=0`
+    : listing.isGermanyRole
+      ? `https://www.stepstone.de/jobs/${roleSlug}`
+      : `https://www.glassdoor.com/Job/jobs.htm?sc.keyword=${encodeURIComponent(listing.roleTitle)}`;
+  const regionalBoardLabel = listing.isIndiaRole
+    ? 'Naukri (Selected City) ↗'
+    : listing.isGermanyRole
+      ? 'StepStone Germany ↗'
+      : 'Glassdoor Global ↗';
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(officialUrl);
@@ -63,7 +81,7 @@ export const DirectApplyModal: React.FC<DirectApplyModalProps> = ({ listing, onC
             </div>
             <div>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>Direct Application Portal</h3>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Official Portal &amp; Verified Apply Options</p>
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Official Portal &amp; Location-Aware Job Boards</p>
             </div>
           </div>
           <button onClick={onClose} className="btn-secondary" style={{ padding: '6px 10px' }}>
@@ -84,7 +102,7 @@ export const DirectApplyModal: React.FC<DirectApplyModalProps> = ({ listing, onC
             {listing.roleTitle}
           </div>
           <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            📍 {listing.location} ({listing.workType}) • 💰 {listing.stipendOrSalary}
+            {listing.location} ({listing.workType}) · {listing.stipendOrSalary}
           </div>
         </div>
 
@@ -131,9 +149,31 @@ export const DirectApplyModal: React.FC<DirectApplyModalProps> = ({ listing, onC
         {/* Option 2: 1-Click Search Fallbacks */}
         <div style={{ borderTop: '1px solid var(--border-glass)', paddingTop: '16px' }}>
           <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-dim)', display: 'block', marginBottom: '10px' }}>
-            Instant 1-Click Backup Search Options:
+            Instant 1-Click Backup Search for {cleanLoc}:
           </label>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+            <a
+              href={regionalBoardUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              style={{ justifyContent: 'center', padding: '10px', fontSize: '0.8rem' }}
+            >
+              <Search size={14} color="#f59e0b" />
+              <span>{regionalBoardLabel}</span>
+            </a>
+
+            <a
+              href={indeedJobsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              style={{ justifyContent: 'center', padding: '10px', fontSize: '0.8rem' }}
+            >
+              <Search size={14} color="#34d399" />
+              <span>Indeed Search ↗</span>
+            </a>
+
             <a
               href={googleJobsUrl}
               target="_blank"

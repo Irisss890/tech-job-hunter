@@ -6,7 +6,12 @@ export type IndustryCategory =
   | 'FinTech & Banking';
 
 export type Specialization = 
+  | 'Prompt Engineer'
   | 'Agentic AI' 
+  | 'AI Engineer'
+  | 'ML Engineer'
+  | 'Data Analyst'
+  | 'Data Engineer'
   | 'Machine Learning' 
   | 'Data Analytics' 
   | 'Software Engineering' 

@@ -13,7 +13,8 @@ import type { IndustryCategory, Specialization, CompanyType, JobListing } from '
 import { exportToGoogleSheetsCSV } from './utils/csvExporter';
 
 export const App: React.FC = () => {
-  const [activeRegion, setActiveRegion] = useState<RegionFilter>('National');
+  const [activeRegion, setActiveRegion] = useState<RegionFilter>('All');
+  const [activeLocation, setActiveLocation] = useState<string>('All');
   const [activeCompanyType, setActiveCompanyType] = useState<CompanyType | 'All'>('All');
   const [activeCategory, setActiveCategory] = useState<IndustryCategory | 'All'>('All');
   const [activeSpecialization, setActiveSpecialization] = useState<
@@ -22,13 +23,21 @@ export const App: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedSkills, setSelectedSkills] = useState<string[]>([
     'Python',
+    'Prompt Engineering',
     'PyTorch / AI Agents',
+    'Agentic AI',
     'SQL & Analytics'
   ]);
   const [isHunting, setIsHunting] = useState<boolean>(false);
   const [huntPhaseText, setHuntPhaseText] = useState<string>('HUNT 500+ JOBS');
   const [coldMailListing, setColdMailListing] = useState<JobListing | null>(null);
   const [directApplyListing, setDirectApplyListing] = useState<JobListing | null>(null);
+
+  // Switch region cleanly and reset city selection so stale cities never hide results
+  const handleSelectRegion = (region: RegionFilter) => {
+    setActiveRegion(region);
+    setActiveLocation('All');
+  };
 
   // Skill toggle handler
   const handleToggleSkill = (skill: string) => {
@@ -40,14 +49,14 @@ export const App: React.FC = () => {
   // Trigger Hunt scanner effect
   const handleTriggerHunt = () => {
     setIsHunting(true);
-    setHuntPhaseText('Scanning Germany, India & Global portals...');
+    setHuntPhaseText('Scanning India, Germany & Global portals...');
 
     setTimeout(() => {
-      setHuntPhaseText('Filtering Munich, Berlin, Stuttgart & Indian hubs...');
+      setHuntPhaseText('Syncing city-level & remote opportunities...');
     }, 800);
 
     setTimeout(() => {
-      setHuntPhaseText('Evaluating Agentic AI & ML admission chances...');
+      setHuntPhaseText('Evaluating AI, ML & Data match probabilities...');
     }, 1600);
 
     setTimeout(() => {
@@ -56,9 +65,10 @@ export const App: React.FC = () => {
     }, 2400);
   };
 
-  // Compute counts for National (India), Germany, International, Industries, and Company Types
-  const { countsByIndustry, nationalCount, germanyCount, internationalCount, mncCount, ogStartupCount, growthTechCount } = useMemo(() => {
+  // Compute regional counts, dynamic city/location options, and industry/company-type histograms
+  const { countsByIndustry, availableLocations, nationalCount, germanyCount, internationalCount, mncCount, ogStartupCount, growthTechCount } = useMemo(() => {
     const counts: Record<string, number> = { All: 0 };
+    const locationMap: Record<string, number> = {};
     let natCount = 0;
     let gerCount = 0;
     let intCount = 0;
@@ -76,7 +86,6 @@ export const App: React.FC = () => {
         intCount++;
       }
 
-      // Filter count according to active region scope
       const matchesRegion =
         activeRegion === 'All' ||
         (activeRegion === 'National' && item.isIndiaRole) ||
@@ -84,17 +93,26 @@ export const App: React.FC = () => {
         (activeRegion === 'International' && !item.isIndiaRole && !item.isGermanyRole);
 
       if (matchesRegion) {
-        counts['All'] = (counts['All'] || 0) + 1;
-        counts[item.industry] = (counts[item.industry] || 0) + 1;
+        locationMap[item.location] = (locationMap[item.location] || 0) + 1;
 
-        if (item.companyType === 'MNC / Enterprise') mnc++;
-        if (item.companyType === 'OG Startup') og++;
-        if (item.companyType === 'Growth Tech') growth++;
+        if (activeLocation === 'All' || item.location === activeLocation) {
+          counts['All'] = (counts['All'] || 0) + 1;
+          counts[item.industry] = (counts[item.industry] || 0) + 1;
+
+          if (item.companyType === 'MNC / Enterprise') mnc++;
+          if (item.companyType === 'OG Startup') og++;
+          if (item.companyType === 'Growth Tech') growth++;
+        }
       }
     });
 
+    const sortedLocations = Object.entries(locationMap)
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([location, count]) => ({ location, count }));
+
     return {
       countsByIndustry: counts,
+      availableLocations: sortedLocations,
       nationalCount: natCount,
       germanyCount: gerCount,
       internationalCount: intCount,
@@ -102,12 +120,12 @@ export const App: React.FC = () => {
       ogStartupCount: og,
       growthTechCount: growth
     };
-  }, [activeRegion]);
+  }, [activeRegion, activeLocation]);
 
   // Filtered listings computation
   const filteredListings = useMemo(() => {
-    const list = JOB_DATASET.filter(item => {
-      // 1. REGIONAL SCOPE FILTER (NATIONAL vs GERMANY vs INTERNATIONAL)
+    return JOB_DATASET.filter(item => {
+      // 1. REGIONAL SCOPE FILTER (ALL vs INDIA vs GERMANY vs INTERNATIONAL)
       if (activeRegion === 'National' && !item.isIndiaRole) {
         return false;
       }
@@ -118,17 +136,22 @@ export const App: React.FC = () => {
         return false;
       }
 
-      // 2. COMPANY TYPE FILTER (MNCs vs OG Startups vs Growth Tech)
+      // 2. USER-SELECTED CITY / LOCATION FILTER
+      if (activeLocation !== 'All' && item.location !== activeLocation) {
+        return false;
+      }
+
+      // 3. COMPANY TYPE FILTER (MNCs vs OG Startups vs Growth Tech)
       if (activeCompanyType !== 'All' && item.companyType !== activeCompanyType) {
         return false;
       }
 
-      // 3. CATEGORY FILTER
+      // 4. INDUSTRY CATEGORY FILTER
       if (activeCategory !== 'All' && item.industry !== activeCategory) {
         return false;
       }
 
-      // 4. SPECIALIZATION FILTER
+      // 5. SPECIALIZATION / APPLY MODE FILTER
       if (activeSpecialization !== 'All') {
         if (activeSpecialization === 'MNC Apprenticeships') {
           if (item.industry !== 'MNC Apprenticeships') return false;
@@ -136,12 +159,16 @@ export const App: React.FC = () => {
           if (item.applyMode !== 'Direct Apply') return false;
         } else if (activeSpecialization === 'Cold Mail') {
           if (item.applyMode !== 'Cold Mail') return false;
+        } else if (activeSpecialization === 'ML Engineer') {
+          if (item.specialization !== 'ML Engineer' && item.specialization !== 'Machine Learning') return false;
+        } else if (activeSpecialization === 'Data Analyst') {
+          if (item.specialization !== 'Data Analyst' && item.specialization !== 'Data Analytics') return false;
         } else {
           if (item.specialization !== activeSpecialization) return false;
         }
       }
 
-      // 5. SEARCH QUERY FILTER
+      // 6. SEARCH QUERY FILTER
       if (searchQuery.trim() !== '') {
         const q = searchQuery.toLowerCase();
         const matchesComp = item.company.toLowerCase().includes(q);
@@ -155,9 +182,7 @@ export const App: React.FC = () => {
 
       return true;
     });
-
-    return list;
-  }, [activeRegion, activeCompanyType, activeCategory, activeSpecialization, searchQuery]);
+  }, [activeRegion, activeLocation, activeCompanyType, activeCategory, activeSpecialization, searchQuery]);
 
   // Export CSV handler
   const handleExportCSV = () => {
@@ -186,10 +211,13 @@ export const App: React.FC = () => {
         filteredCount={filteredListings.length}
       />
 
-      {/* Regional Scope Cards (Germany, India, Global), Company Type Filter Bar, & Category Tabs */}
+      {/* Regional Scope Cards, Location Selector, Company Type Filter Bar, & Category Tabs */}
       <CategoryTabs
         activeRegion={activeRegion}
-        onSelectRegion={setActiveRegion}
+        onSelectRegion={handleSelectRegion}
+        activeLocation={activeLocation}
+        onSelectLocation={setActiveLocation}
+        availableLocations={availableLocations}
         activeCompanyType={activeCompanyType}
         onSelectCompanyType={setActiveCompanyType}
         activeIndustry={activeCategory}

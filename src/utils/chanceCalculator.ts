@@ -20,14 +20,23 @@ export const calculateChance = (
 
   // Skill alignment boost
   const spec = listing.specialization;
-  if (spec === 'Agentic AI' && (selectedSkills.includes('Agentic AI') || selectedSkills.includes('PyTorch / AI Agents') || selectedSkills.includes('Python'))) {
+  if (spec === 'Prompt Engineer' && (selectedSkills.includes('Prompt Engineering') || selectedSkills.includes('Agentic AI') || selectedSkills.includes('Python'))) {
     score += 12;
   }
-  if (spec === 'Machine Learning' && (selectedSkills.includes('PyTorch / AI Agents') || selectedSkills.includes('Python'))) {
+  if (spec === 'Agentic AI' && (selectedSkills.includes('Agentic AI') || selectedSkills.includes('PyTorch / AI Agents') || selectedSkills.includes('Prompt Engineering') || selectedSkills.includes('Python'))) {
+    score += 12;
+  }
+  if (spec === 'AI Engineer' && (selectedSkills.includes('PyTorch / AI Agents') || selectedSkills.includes('Prompt Engineering') || selectedSkills.includes('Python'))) {
+    score += 12;
+  }
+  if ((spec === 'ML Engineer' || spec === 'Machine Learning') && (selectedSkills.includes('PyTorch / AI Agents') || selectedSkills.includes('Python'))) {
     score += 10;
   }
-  if (spec === 'Data Analytics' && (selectedSkills.includes('SQL & Analytics') || selectedSkills.includes('Python'))) {
+  if ((spec === 'Data Analyst' || spec === 'Data Analytics') && (selectedSkills.includes('SQL & Analytics') || selectedSkills.includes('Python'))) {
     score += 12;
+  }
+  if (spec === 'Data Engineer' && (selectedSkills.includes('Data Engineering / ETL') || selectedSkills.includes('SQL & Analytics') || selectedSkills.includes('Python'))) {
+    score += 10;
   }
   if (spec === 'Software Engineering' && (selectedSkills.includes('React / Frontend') || selectedSkills.includes('Python'))) {
     score += 8;

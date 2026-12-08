@@ -30,6 +30,10 @@ const getOfficialCareersUrl = (company: string, domain: string): string => {
   if (compLower.includes('zomato')) return 'https://www.zomato.com/careers';
   if (compLower.includes('flipkart')) return 'https://www.flipkartcareers.com/';
   if (compLower.includes('razorpay')) return 'https://razorpay.com/jobs/';
+  if (compLower.includes('zycus')) return 'https://www.zycus.com/careers';
+  if (compLower.includes('quantiphi')) return 'https://quantiphi.com/careers/';
+  if (compLower.includes('fractal')) return 'https://fractal.ai/careers/';
+  if (compLower.includes('clevertap')) return 'https://clevertap.com/careers/';
 
   return `https://${domain}/careers`;
 };
@@ -39,7 +43,7 @@ const generate500Listings = (): JobListing[] => {
 
   const companiesByIndustry: Record<IndustryCategory, Array<{ company: string; domain: string; companyType: CompanyType; isIndianCompany?: boolean; isGermanCompany?: boolean }>> = {
     'Tech & IT': [
-      // 🇩🇪 Germany Tech Giants & Unicorns
+      // Germany Tech Giants & Unicorns
       { company: 'SAP SE (Germany)', domain: 'sap.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'Siemens AG (Munich)', domain: 'siemens.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'Zalando Tech (Berlin)', domain: 'zalando.com', companyType: 'OG Startup', isGermanCompany: true },
@@ -48,7 +52,7 @@ const generate500Listings = (): JobListing[] => {
       { company: 'Celonis Data Mining (Munich)', domain: 'celonis.com', companyType: 'OG Startup', isGermanCompany: true },
       { company: 'Delivery Hero (Berlin)', domain: 'deliveryhero.com', companyType: 'OG Startup', isGermanCompany: true },
 
-      // 🇮🇳 Indian Tech Giants & Startups
+      // Indian Tech Giants & Startups
       { company: 'Google India', domain: 'google.co.in', companyType: 'MNC / Enterprise', isIndianCompany: true },
       { company: 'Microsoft India', domain: 'microsoft.com', companyType: 'MNC / Enterprise', isIndianCompany: true },
       { company: 'Amazon India Tech', domain: 'amazon.jobs', companyType: 'MNC / Enterprise', isIndianCompany: true },
@@ -60,14 +64,14 @@ const generate500Listings = (): JobListing[] => {
       { company: 'Zomato AI & Data', domain: 'zomato.com', companyType: 'OG Startup', isIndianCompany: true },
       { company: 'Flipkart Engineering', domain: 'flipkart.com', companyType: 'OG Startup', isIndianCompany: true },
 
-      // 🌐 Global Tech
+      // Global Tech
       { company: 'OpenAI', domain: 'openai.com', companyType: 'OG Startup' },
       { company: 'Anthropic AI', domain: 'anthropic.com', companyType: 'OG Startup' },
       { company: 'Scale AI', domain: 'scale.com', companyType: 'OG Startup' },
       { company: 'Vercel', domain: 'vercel.com', companyType: 'OG Startup' }
     ],
     'Automobile & Mobility': [
-      // 🇩🇪 Germany Automobile & Mobility Leaders
+      // Germany Automobile & Mobility Leaders
       { company: 'BMW Group (Munich, Germany)', domain: 'bmwgroup.jobs', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'Mercedes-Benz Tech (Stuttgart, Germany)', domain: 'mercedes-benz.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'Porsche Digital (Stuttgart, Germany)', domain: 'porsche.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
@@ -76,7 +80,7 @@ const generate500Listings = (): JobListing[] => {
       { company: 'Continental Automotive (Frankfurt, Germany)', domain: 'continental.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'FlixBus Mobility Tech (Munich)', domain: 'flixbus.com', companyType: 'OG Startup', isGermanCompany: true },
 
-      // 🇮🇳 Indian Automobile Leaders
+      // Indian Automobile Leaders
       { company: 'Mercedes-Benz R&D India (MBRDI Bengaluru)', domain: 'mbrdi.mercedes-benz.com', companyType: 'MNC / Enterprise', isIndianCompany: true },
       { company: 'BMW TechWorks India (Pune)', domain: 'bmwgroup.jobs', companyType: 'MNC / Enterprise', isIndianCompany: true },
       { company: 'Tata Motors EV & AI', domain: 'tatamotors.com', companyType: 'MNC / Enterprise', isIndianCompany: true },
@@ -91,26 +95,26 @@ const generate500Listings = (): JobListing[] => {
       { company: 'HubSpot Global', domain: 'hubspot.com', companyType: 'OG Startup' }
     ],
     'MNC Apprenticeships': [
-      // 🇩🇪 Germany Apprenticeship & Graduate Programs (Ausbildung & Trainee)
+      // Germany Apprenticeship & Graduate Programs (Ausbildung & Trainee)
       { company: 'BMW Tech Trainee & Apprentice (Munich)', domain: 'bmwgroup.jobs', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'Mercedes-Benz Tech Academy (Stuttgart)', domain: 'mercedes-benz.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'Bosch Germany Graduate Program (Stuttgart)', domain: 'bosch.de', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'Siemens Tech Apprentice (Erlangen / Munich)', domain: 'siemens.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
       { company: 'SAP Graduate & Apprentice (Walldorf)', domain: 'sap.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
 
-      // 🇮🇳 Indian Apprenticeship Programs
+      // Indian Apprenticeship Programs
       { company: 'Google STEP & Apprentice (India)', domain: 'buildyourfuture.withgoogle.com', companyType: 'MNC / Enterprise', isIndianCompany: true },
       { company: 'Microsoft LEAP India', domain: 'microsoft.com', companyType: 'MNC / Enterprise', isIndianCompany: true },
       { company: 'Amazon Technical Apprentice India', domain: 'amazon.jobs', companyType: 'MNC / Enterprise', isIndianCompany: true },
       { company: 'IBM Technical Apprenticeship India', domain: 'ibm.com', companyType: 'MNC / Enterprise', isIndianCompany: true }
     ],
     'FinTech & Banking': [
-      // 🇩🇪 Germany FinTech Leaders
+      // Germany FinTech Leaders
       { company: 'N26 Mobile Banking (Berlin)', domain: 'n26.com', companyType: 'OG Startup', isGermanCompany: true },
       { company: 'Trade Republic (Berlin)', domain: 'traderepublic.com', companyType: 'OG Startup', isGermanCompany: true },
       { company: 'Deutsche Bank Tech (Frankfurt)', domain: 'db.com', companyType: 'MNC / Enterprise', isGermanCompany: true },
 
-      // 🇮🇳 Indian FinTech
+      // Indian FinTech
       { company: 'Razorpay Engineering', domain: 'razorpay.com', companyType: 'OG Startup', isIndianCompany: true },
       { company: 'PhonePe Tech', domain: 'phonepe.com', companyType: 'OG Startup', isIndianCompany: true },
       { company: 'Zerodha Tech', domain: 'zerodha.com', companyType: 'OG Startup', isIndianCompany: true },
@@ -128,6 +132,21 @@ const generate500Listings = (): JobListing[] => {
     stipendGermany: string;
     stipendGlobal: string;
   }> = [
+    {
+      specialization: 'Prompt Engineer',
+      titles: [
+        'AI Prompt Engineer - Conversational LLMs',
+        'GenAI Prompt & Evaluation Engineer',
+        'LLM Workflow & Prompt Designer',
+        'Applied Prompt Engineering Associate'
+      ],
+      applyType: 'Direct Apply',
+      selectivity: 'Moderate',
+      baseChance: 82,
+      stipendIndia: '₹40,000 - ₹75,000 / mo',
+      stipendGermany: '€3,800 - €5,800 / mo',
+      stipendGlobal: '$5,500 - $8,500 / mo'
+    },
     {
       specialization: 'Agentic AI',
       titles: [
@@ -160,7 +179,22 @@ const generate500Listings = (): JobListing[] => {
       stipendGlobal: '$5,000 - $7,500 / mo'
     },
     {
-      specialization: 'Machine Learning',
+      specialization: 'AI Engineer',
+      titles: [
+        'Applied AI Engineer (GenAI & RAG)',
+        'Junior AI Systems & NLP Engineer',
+        'AI Search & Enterprise Assistants Engineer',
+        'AI Platform Associate'
+      ],
+      applyType: 'Direct Apply',
+      selectivity: 'Moderate',
+      baseChance: 80,
+      stipendIndia: '₹45,000 - ₹85,000 / mo',
+      stipendGermany: '€4,400 - €6,800 / mo',
+      stipendGlobal: '$6,000 - $9,000 / mo'
+    },
+    {
+      specialization: 'ML Engineer',
       titles: [
         'Machine Learning Research Intern',
         'Computer Vision Software Associate',
@@ -176,7 +210,7 @@ const generate500Listings = (): JobListing[] => {
       stipendGlobal: '$6,000 - $9,000 / mo'
     },
     {
-      specialization: 'Machine Learning',
+      specialization: 'ML Engineer',
       titles: [
         'Junior ML Engineer',
         'Model Evaluation & Fine-Tuning Intern',
@@ -191,7 +225,7 @@ const generate500Listings = (): JobListing[] => {
       stipendGlobal: '$4,800 - $7,000 / mo'
     },
     {
-      specialization: 'Data Analytics',
+      specialization: 'Data Analyst',
       titles: [
         'Data Analytics Apprentice',
         'Product Analytics Associate',
@@ -201,10 +235,25 @@ const generate500Listings = (): JobListing[] => {
       ],
       applyType: 'Direct Apply',
       selectivity: 'Accessible',
-      baseChance: 90,
+      baseChance: 88,
       stipendIndia: '₹35,000 - ₹60,000 / mo',
       stipendGermany: '€3,200 - €5,000 / mo',
       stipendGlobal: '$4,500 - $6,500 / mo'
+    },
+    {
+      specialization: 'Data Engineer',
+      titles: [
+        'Junior Data Engineer (Python, SQL & ETL)',
+        'Data Platform & Pipelines Associate',
+        'Cloud ETL & Streaming Data Analyst',
+        'Analytics Engineering Apprentice'
+      ],
+      applyType: 'Cold Mail',
+      selectivity: 'Moderate',
+      baseChance: 83,
+      stipendIndia: '₹40,000 - ₹70,000 / mo',
+      stipendGermany: '€3,600 - €5,600 / mo',
+      stipendGlobal: '$5,200 - $7,800 / mo'
     },
     {
       specialization: 'Software Engineering',
@@ -225,26 +274,26 @@ const generate500Listings = (): JobListing[] => {
   ];
 
   const indianLocations = [
-    'Bengaluru (Bangalore), KA 🇮🇳',
-    'Hyderabad, TS 🇮🇳',
-    'Pune, MH 🇮🇳',
-    'Gurugram (Gurgaon) / NCR 🇮🇳',
-    'Noida / Delhi NCR 🇮🇳',
-    'Mumbai, MH 🇮🇳',
-    'Chennai, TN 🇮🇳',
-    'Remote (India) 🇮🇳'
+    'Bengaluru, KA (India)',
+    'Hyderabad, TS (India)',
+    'Pune, MH (India)',
+    'Gurugram / NCR (India)',
+    'Noida / Delhi NCR (India)',
+    'Mumbai, MH (India)',
+    'Chennai, TN (India)',
+    'Remote (India)'
   ];
 
   const germanyLocations = [
-    'Munich (München), Bavaria 🇩🇪',
-    'Berlin, Germany 🇩🇪',
-    'Stuttgart, Baden-Württemberg 🇩🇪',
-    'Frankfurt am Main, Hesse 🇩🇪',
-    'Hamburg, Germany 🇩🇪',
-    'Wolfsburg, Lower Saxony 🇩🇪',
-    'Cologne (Köln), NRW 🇩🇪',
-    'Walldorf / Heidelberg 🇩🇪',
-    'Remote (Germany) 🇩🇪'
+    'Munich, Bavaria (Germany)',
+    'Berlin (Germany)',
+    'Stuttgart, Baden-Württemberg (Germany)',
+    'Frankfurt am Main, Hesse (Germany)',
+    'Hamburg (Germany)',
+    'Wolfsburg, Lower Saxony (Germany)',
+    'Cologne, NRW (Germany)',
+    'Walldorf / Heidelberg (Germany)',
+    'Remote (Germany)'
   ];
 
   const globalLocations = [
@@ -286,11 +335,11 @@ const generate500Listings = (): JobListing[] => {
         let location = '';
         let stipend = '';
 
-        if (compObj.isGermanCompany || (idCounter % 3 === 0)) {
+        if (compObj.isGermanCompany || (!compObj.isIndianCompany && idCounter % 3 === 0)) {
           isGermany = true;
           location = germanyLocations[(idCounter + cycle) % germanyLocations.length];
           stipend = roleTmpl.stipendGermany;
-        } else if (compObj.isIndianCompany || (idCounter % 2 === 0)) {
+        } else if (compObj.isIndianCompany || idCounter % 2 === 0) {
           isIndia = true;
           location = indianLocations[(idCounter + cycle) % indianLocations.length];
           stipend = roleTmpl.stipendIndia;
@@ -306,7 +355,7 @@ const generate500Listings = (): JobListing[] => {
 
         const directLink = getOfficialCareersUrl(compObj.company, compObj.domain);
 
-        const emailTemplate = `Dear ${hrObj.title} Team at ${compObj.company},\n\nI hope this email finds you well. I am writing to express my enthusiastic interest in early career and apprenticeship opportunities in ${roleTmpl.specialization} (specifically for ${title} based in ${location}).\n\nHaving completed recent technical internship experience working with hands-on projects in Python, ${roleTmpl.specialization === 'Agentic AI' ? 'LLM Agent Frameworks, PyTorch,' : roleTmpl.specialization === 'Data Analytics' ? 'SQL, Pandas, Data Visualization,' : 'Machine Learning, Algorithms,'} and software development, I am eager to contribute to ${compObj.company}'s engineering initiatives.\n\nI have attached my resume for your review and would welcome the opportunity to discuss how my internship background aligns with your team's goals.\n\nBest regards,\n[Your Name]\n[Portfolio / GitHub Link]\n[LinkedIn Profile]`;
+        const emailTemplate = `Dear ${hrObj.title} Team at ${compObj.company},\n\nI hope this email finds you well. I am writing to express my enthusiastic interest in early career and apprenticeship opportunities in ${roleTmpl.specialization} (specifically for ${title} based in ${location}).\n\nHaving completed recent technical internship experience working with hands-on projects in Python, ${roleTmpl.specialization === 'Agentic AI' || roleTmpl.specialization === 'Prompt Engineer' || roleTmpl.specialization === 'AI Engineer' ? 'LLM Agent Frameworks, Prompt Engineering, PyTorch,' : roleTmpl.specialization === 'Data Analyst' || roleTmpl.specialization === 'Data Engineer' ? 'SQL, ETL Pipelines, Python, Data Visualization,' : 'Machine Learning, Algorithms,'} and software development, I am eager to contribute to ${compObj.company}'s engineering initiatives.\n\nI have attached my resume for your review and would welcome the opportunity to discuss how my internship background aligns with your team's goals.\n\nBest regards,\n[Your Name]\n[Portfolio / GitHub Link]\n[LinkedIn Profile]`;
 
         listings.push({
           id: `job-${idCounter}`,
